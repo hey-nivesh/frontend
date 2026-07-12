@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import StatCard from "@/components/dashboard/StatCard";
 import CircularProgress from "@/components/dashboard/CircularProgress";
 import GithubAnalyzer from "@/components/dashboard/GithubAnalyzer";
+import RateLimitsWidget from "@/components/dashboard/RateLimitsWidget";
 import {
   IconTrendingUp,
   IconAlertTriangle,
@@ -113,6 +114,9 @@ export default function DashboardHome() {
 
       {/* ── GitHub Profile AI Analyzer Section ── */}
       <GithubAnalyzer />
+
+      {/* ── AI Rate Limits & Usage Metrics Section ── */}
+      <RateLimitsWidget />
 
       {/* ── Main Content Grid ── */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
