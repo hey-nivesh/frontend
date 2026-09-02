@@ -236,6 +236,17 @@ function ScanContent() {
       es.close();
     });
 
+    // Custom app-error event from server
+    es.addEventListener("app-error", (e: any) => {
+      try {
+        const data = JSON.parse(e.data);
+        if (data.message) setError(data.message);
+      } catch {}
+      setIsStreaming(false);
+      setLoading(false);
+      es.close();
+    });
+
     // Error event — from the server (our custom error SSE event)
     es.addEventListener("error", (e: any) => {
       // This fires for both SSE errors and connection errors
@@ -246,7 +257,7 @@ function ScanContent() {
       } catch {
         // connection-level error
         if (e.target?.readyState === EventSource.CLOSED) {
-          msg = "Connection to analysis server was lost. Please try again.";
+          msg = "Connection to analysis server was lost. Please ensure the backend server is running on port 1337 and try again.";
         }
       }
       setError(msg);
