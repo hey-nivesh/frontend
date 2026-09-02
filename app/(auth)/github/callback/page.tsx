@@ -30,8 +30,8 @@ function GithubAuthCallbackContent() {
     const authenticate = async () => {
       try {
         await handleGithubCallback(code, state);
-        // Optimistic redirect to dashboard
-        router.replace("/dashboard");
+        // Direct window navigation guarantees middleware reads the auth-token cookie
+        window.location.href = "/dashboard";
       } catch (err: any) {
         setError(err.message || "GitHub authentication failed.");
       }

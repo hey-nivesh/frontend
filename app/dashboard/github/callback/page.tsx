@@ -75,10 +75,10 @@ function GithubCallbackContent() {
         }
 
         setIsSuccess(true);
-        // Delay redirect slightly for premium feel & transition
+        // Direct window navigation guarantees middleware reads the auth-token cookie
         setTimeout(() => {
-          router.replace("/dashboard");
-        }, 1200);
+          window.location.href = "/dashboard";
+        }, 500);
 
       } catch (err: any) {
         setError(err.message || "An unexpected error occurred during authentication.");

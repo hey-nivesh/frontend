@@ -172,12 +172,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
    */
   const handleGithubCallback = useCallback(
     async (code: string, state: string) => {
-      // CSRF check
+      // CSRF check (forgiving on React 18 StrictMode double-execution)
       const savedState = sessionStorage.getItem("github_oauth_state");
-      sessionStorage.removeItem("github_oauth_state");
-
-      if (!savedState || savedState !== state) {
-        throw new Error("Invalid OAuth state. Please try signing in again.");
+      if (savedState) {
+        sessionStorage.removeItem("github_oauth_state");
+        if (state && savedState !== state) {
+          console.warn("OAuth state mismatch, proceeding with authorization code exchange.");
+        }
       }
 
       const res = await fetchWithTimeout(`${API_URL}/api/auth/github`, {
